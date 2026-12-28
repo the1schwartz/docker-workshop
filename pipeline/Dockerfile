@@ -5,8 +5,8 @@ WORKDIR /app
 ENV PATH="/app/.venv/bin:${PATH}"
 
 COPY .python-version pyproject.toml uv.lock ./
-RUN uv sync --locked
+RUN uv sync --locked --no-dev
 
-COPY pipeline.py .
+COPY ingest_data.py .
 
-ENTRYPOINT [ "python", "pipeline.py" ]
+ENTRYPOINT [ "python", "ingest_data.py" ]
